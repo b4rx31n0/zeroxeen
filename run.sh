@@ -48,9 +48,9 @@ if [ -z "${PANEL_PORT_SET:-}" ] && is_port_busy "$PANEL_PORT"; then
   done
 fi
 
-SERVER_JS="$DIR/panel/server.js"
+SERVER_JS="$DIR/panel/start.js"
 if [ ! -f "$SERVER_JS" ]; then
-  echo -e "${RED}✗ panel/server.js tidak ditemukan di $DIR${NC}" >&2
+  echo -e "${RED}✗ panel/start.js tidak ditemukan di $DIR${NC}" >&2
   exit 1
 fi
 
@@ -63,7 +63,7 @@ fi
 
 # Stop existing instance (best-effort)
 if command -v pkill >/dev/null 2>&1; then
-  pkill -f "node.*$DIR/panel/server.js" 2>/dev/null || true
+  pkill -f "node.*$DIR/panel/start.js" 2>/dev/null || true
 fi
 
 echo -e "${CYAN}zeroxeen${NC} ${DIM}(panel)${NC}"

@@ -39,7 +39,7 @@ export INITIAL_PASSWORD="${INITIAL_PASSWORD:-123456}"
 export NODE_OPTIONS="--max-old-space-size=128 ${NODE_OPTIONS:-}"
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-if [ -f "$DIR/panel/server.js" ]; then
+if [ -f "$DIR/panel/start.js" ]; then
     SERVER_DIR="$DIR"
 elif [ -d "$HOME/zeroxeen" ]; then
     SERVER_DIR="$HOME/zeroxeen"
@@ -338,8 +338,8 @@ start_panel() {
         return 0
     fi
 
-    local SERVER_JS="$SERVER_DIR/panel/server.js"
-    [ ! -f "$SERVER_JS" ] && SERVER_JS="$DIR/panel/server.js"
+    local SERVER_JS="$SERVER_DIR/panel/start.js"
+    [ ! -f "$SERVER_JS" ] && SERVER_JS="$DIR/panel/start.js"
     [ ! -f "$SERVER_JS" ] && SERVER_JS="$DIR/server.js"
 
     if [ ! -f "$SERVER_JS" ]; then
