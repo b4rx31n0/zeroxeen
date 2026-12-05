@@ -46,13 +46,21 @@ function patchBrand(buf, filePath) {
   if (!shouldPatch(filePath)) return buf;
   const isBuf = Buffer.isBuffer(buf);
   let s = isBuf ? buf.toString('utf8') : String(buf);
-  if (!s.includes('LenzNode') && !s.includes('LENZ MINI SERVER')) return buf;
-  s = s
-    .replaceAll('LenzNode Dashboard', 'zeroxeen Dashboard')
-    .replaceAll('Server LenzNode', 'Server zeroxeen')
-    .replaceAll('Sistem LenzNode', 'Sistem zeroxeen')
-    .replaceAll('LenzNode', 'zeroxeen')
-    .replaceAll('LENZ MINI SERVER', 'ZEROXEEN SERVER');
+  if (s.includes('LenzNode') || s.includes('LENZ MINI SERVER')) {
+    s = s
+      .replaceAll('LenzNode Dashboard', 'zeroxeen Dashboard')
+      .replaceAll('Server LenzNode', 'Server zeroxeen')
+      .replaceAll('Sistem LenzNode', 'Sistem zeroxeen')
+      .replaceAll('LenzNode', 'zeroxeen')
+      .replaceAll('LENZ MINI SERVER', 'ZEROXEEN SERVER');
+  }
+  // Public mode: hide file manager & terminal tabs to reduce exposure
+  if (process.env.ZEROXEEN_PUBLIC_MODE === '1' && String(filePath).toLowerCase().endsWith('.html')) {
+    s = s.replace(/<button[^>]*onclick="switchTab\('tab-files'\)"[\s\S]*?<\/button>/, '');
+    s = s.replace(/<button[^>]*onclick="switchTab\('tab-terminal'\)"[\s\S]*?<\/button>/, '');
+    s = s.replace(/<section[^>]*id="tab-files"[\s\S]*?<\/section>/, '<section id="tab-files" class="tab-content" style="display:none"></section>');
+    s = s.replace(/<section[^>]*id="tab-terminal"[\s\S]*?<\/section>/, '<section id="tab-terminal" class="tab-content" style="display:none"></section>');
+  }
   return isBuf ? Buffer.from(s, 'utf8') : s;
 }
 
