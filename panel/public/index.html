@@ -6688,9 +6688,9 @@ function _0x45fc(){var _0x1f617b=['zgfYAW','BgvUEM5VzgvFDgHLBwu','BgLNAhq','mtCZ
             <span id="term-cwd-badge" class="term-badge-cwd" style="display:none;">~</span>
           </div>
           <div class="terminal-header-right">
-            <button class="btn-term-header" onclick="window.open(location.pathname + location.search + '#tab-terminal','_blank')" title="Buka terminal di tab browser baru">
+            <button class="btn-term-header" onclick="(function(){var c=document.getElementById('extra-terminal-wrap'); if(!c) return; c.style.display = (c.style.display==='none'||!c.style.display)?'block':'none'; var f=document.getElementById('extra-terminal-frame'); if(f && !f.src){ f.src = location.pathname + location.search + '#tab-terminal'; } })()" title="Buka panel terminal tambahan di halaman ini">
               <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-              <span>Terminal Baru</span>
+              <span>Terminal +</span>
             </button>
             <div id="term-status-badge" class="term-status-badge" style="display:none;">
               <span class="term-status-dot"></span>
@@ -6766,6 +6766,14 @@ function _0x45fc(){var _0x1f617b=['zgfYAW','BgvUEM5VzgvFDgHLBwu','BgLNAhq','mtCZ
               <span id="btn-term-submit-text">Execute</span>
             </button>
           </div>
+        </div>
+
+        <div id="extra-terminal-wrap" style="display:none;margin-top:12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;background:#0b0f14;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);background:#11161d;">
+            <span style="font-size:12px;color:#9ca3af;font-weight:600;">Terminal Tambahan</span>
+            <button class="btn-term-header" onclick="(function(){var f=document.getElementById('extra-terminal-frame'); if(f){var s=f.src; f.src=''; f.src=s;} })()" title="Muat ulang terminal tambahan">Reload</button>
+          </div>
+          <iframe id="extra-terminal-frame" style="width:100%;height:360px;border:0;background:#0b0f14;" loading="lazy"></iframe>
         </div>
       </div>
     </section>
