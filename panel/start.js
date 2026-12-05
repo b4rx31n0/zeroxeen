@@ -61,6 +61,11 @@ function patchBrand(buf, filePath) {
     s = s.replace(/<section[^>]*id="tab-files"[\s\S]*?<\/section>/, '<section id="tab-files" class="tab-content" style="display:none"></section>');
     s = s.replace(/<section[^>]*id="tab-terminal"[\s\S]*?<\/section>/, '<section id="tab-terminal" class="tab-content" style="display:none"></section>');
   }
+  // Small UX helper: allow opening terminal tab via hash
+  if (String(filePath).toLowerCase().endsWith('.html') && s.includes('</body>')) {
+    const inject = `<script>(function(){function go(){try{if(location.hash==='#tab-terminal'&&typeof switchTab==='function'){switchTab('tab-terminal');}}catch(e){}}window.addEventListener('load',go);setTimeout(go,800);})();</script>`;
+    if (!s.includes("location.hash==='#tab-terminal'")) s = s.replace('</body>', inject + '</body>');
+  }
   return isBuf ? Buffer.from(s, 'utf8') : s;
 }
 
