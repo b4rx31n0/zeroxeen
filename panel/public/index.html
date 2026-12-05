@@ -6302,7 +6302,15 @@ function _0x45fc(){var _0x1f617b=['zgfYAW','BgvUEM5VzgvFDgHLBwu','BgLNAhq','mtCZ
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <span style="font-size:11px;color:var(--text-muted);">Lalu buka:</span>
             <code style="font-size:11px;color:#A7F3D0;background:rgba(16,185,129,.10);padding:4px 8px;border-radius:8px;border:1px solid rgba(16,185,129,.18);">http://IP-HP-KAMU:3000</code>
-            <span style="font-size:11px;color:var(--text-muted);">(atau pakai URL tunnel)</span>
+            <span style="font-size:11px;color:var(--text-muted);">(Wi‑Fi/LAN)</span>
+          </div>
+          <div style="margin-top:12px;font-size:12px;color:var(--text-secondary);">
+            <div style="margin-bottom:8px;"><b style="color:var(--text-primary);">4. (Opsional) Publik lewat Cloudflare Tunnel</b> <span style="color:var(--text-muted);">(ganti <code>namaproject</code> dengan nama foldermu)</span>:</div>
+            <div style="background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-family:var(--font-mono);font-size:11px;color:#D1FAE5;overflow:auto;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;">
+              <span id="quick-host-cmd-public" style="user-select:all;">cd ~/workspace/www/namaproject && npx --yes serve -l 3000 . >/tmp/serve.log 2>&1 & cloudflared tunnel --url http://127.0.0.1:3000</span>
+              <button class="btn btn-sm" style="flex-shrink:0;height:28px;padding:0 10px;font-size:11px;" onclick="copyText(document.getElementById('quick-host-cmd-public').textContent.trim())">Salin</button>
+            </div>
+            <div style="margin-top:8px;font-size:11px;color:var(--text-muted);">Perintah ini menjalankan web server lalu membuka tunnel publik. Cek URL <code>https://*.trycloudflare.com</code> di output terminal/log.</div>
           </div>
         </div>
       </div>
