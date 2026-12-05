@@ -25,12 +25,12 @@ export PATH="/data/data/com.termux/files/usr/bin:$PREFIX/bin:$PATH"
 
 if [ -f "./panel/server.js" ]; then
     SERVER_DIR="$(pwd)"
-elif [ -d "$HOME/LenzNode" ]; then
-    SERVER_DIR="$HOME/LenzNode"
+elif [ -d "$HOME/zeroxeen" ]; then
+    SERVER_DIR="$HOME/zeroxeen"
 elif [ -d "$HOME/panel" ]; then
     SERVER_DIR="$HOME/panel"
 else
-    SERVER_DIR="$HOME/LenzNode"
+    SERVER_DIR="$HOME/zeroxeen"
     mkdir -p "$SERVER_DIR"
 fi
 
@@ -99,10 +99,10 @@ if [ "$UPDATED" = false ]; then
             unzip -q -o "$TEMP_ZIP" -d "$HOME" 2>/dev/null || true
         fi
 
-        if [ -d "$HOME/LenzNode-main" ]; then
-            cp -rf "$HOME/LenzNode-main/"* "$SERVER_DIR/" 2>/dev/null || true
-            cp -rf "$HOME/LenzNode-main/."* "$SERVER_DIR/" 2>/dev/null || true
-            rm -rf "$HOME/LenzNode-main" "$TEMP_ZIP" 2>/dev/null || true
+        if [ -d "$HOME/zeroxeen-main" ]; then
+            cp -rf "$HOME/zeroxeen-main/"* "$SERVER_DIR/" 2>/dev/null || true
+            cp -rf "$HOME/zeroxeen-main/."* "$SERVER_DIR/" 2>/dev/null || true
+            rm -rf "$HOME/zeroxeen-main" "$TEMP_ZIP" 2>/dev/null || true
             UPDATED=true
         fi
     fi

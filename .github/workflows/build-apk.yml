@@ -1,4 +1,4 @@
-name: Build LenzNode Android APKs
+name: Build zeroxeen Android APKs
 
 on:
   push:
