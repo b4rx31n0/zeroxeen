@@ -30,6 +30,24 @@ export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=128}"
 
 mkdir -p "$DIR/logs" "$HOME/workspace" 2>/dev/null || mkdir -p "$DIR/logs"
 
+# If chosen port is busy, auto-pick next free port (helps on Termux restarts)
+is_port_busy() {
+  local p="$1"
+  if command -v node >/dev/null 2>&1; then
+    node -e "const net=require('net');const s=net.createServer();s.once('error',()=>process.exit(1));s.once('listening',()=>s.close(()=>process.exit(0)));s.listen(${p},'127.0.0.1');" >/dev/null 2>&1 && return 1 || return 0
+  fi
+  return 1
+}
+if [ -z "${PANEL_PORT_SET:-}" ] && is_port_busy "$PANEL_PORT"; then
+  for p in 8081 8082 8083 8090 3000; do
+    if ! is_port_busy "$p"; then
+      echo -e "  ${YELLOW}!${NC} port ${PANEL_PORT} dipakai, pindah ke ${p}"
+      export PANEL_PORT="$p"
+      break
+    fi
+  done
+fi
+
 SERVER_JS="$DIR/panel/server.js"
 if [ ! -f "$SERVER_JS" ]; then
   echo -e "${RED}✗ panel/server.js tidak ditemukan di $DIR${NC}" >&2
